@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
-import
+import java.util.Collections;
 public class CardGames {
     public static void main(String[] args) throws Exception {
         ArrayList<String> deck = new ArrayList<>();
@@ -23,6 +23,7 @@ public class CardGames {
                 }
             }
         }
+        Collections.shuffle(deck);
         System.out.print(deck);
     }
 }
