@@ -1,9 +1,13 @@
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Collections;
+import java.util.HashMap;
 public class CardGames {
     public static void main(String[] args) throws Exception {
         ArrayList<String> deck = new ArrayList<>();
+        createDeck(deck);
+        
+    }
+    public static void createDeck(ArrayList<String> deck) {
         HashMap<Integer, String> suits = new HashMap<>();
         HashMap<Integer, String> faces = new HashMap<>();
         suits.put(0, "Spades");
@@ -24,6 +28,5 @@ public class CardGames {
             }
         }
         Collections.shuffle(deck);
-        System.out.print(deck);
     }
 }
