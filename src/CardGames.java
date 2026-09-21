@@ -4,12 +4,17 @@ import java.util.HashMap;
 public class CardGames {
     public static void main(String[] args) throws Exception {
         ArrayList<String> deck = new ArrayList<>();
+        ArrayList<String> hand = new ArrayList<>();
+        ArrayList<String> discard = new ArrayList<>();
         createDeck(deck);
-        
     }
     public static void createDeck(ArrayList<String> deck) {
         HashMap<Integer, String> suits = new HashMap<>();
         HashMap<Integer, String> faces = new HashMap<>();
+        // suits.put(0, "♠");
+        // suits.put(1, "♣");
+        // suits.put(2, "♥");
+        // suits.put(3, "♦");
         suits.put(0, "Spades");
         suits.put(1, "Clubs");
         suits.put(2, "Hearts");
@@ -28,5 +33,10 @@ public class CardGames {
             }
         }
         Collections.shuffle(deck);
+    }
+    public static void draw(ArrayList<String> deck, ArrayList<String> hand) {
+        String card = deck.get(1);
+        deck.remove(1);
+        hand.add(card);
     }
 }
