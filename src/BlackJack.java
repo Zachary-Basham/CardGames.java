@@ -10,10 +10,12 @@ public class BlackJack {
     static int value = 0;
     static int score = 0;
     public static void main(String[] args) {
-        boolean playing = true;
+        playing = true;
         try(Scanner scanner = new Scanner(System.in)) {
             while (true) {
+                CardGames.shuffle(discard, deck);
                 value = 0;
+                playing = true;
                 CardGames.discardHand(hand, discard);
                 CardGames.draw(deck,hand);
                 CardGames.draw(deck,hand);
@@ -33,7 +35,11 @@ public class BlackJack {
     }
     public static HashMap<String, Integer> values() {
         HashMap<String, Integer> values = new HashMap<>();
-        values.put("A",11);
+        if (value <= 10) {
+            values.put("A",11);
+        } else {
+            values.put("A",1);
+        }
         values.put("2",2);
         values.put("3",3);
         values.put("4",4);
@@ -66,8 +72,11 @@ public class BlackJack {
             }
         } else if (string.equalsIgnoreCase("stay")) {
             playing = false;
+            wait(500);
             System.out.println(value);
+            wait(500);
             System.out.println("");
+            wait(500);
             score = value;
             dealer();
         }
@@ -83,17 +92,23 @@ public class BlackJack {
         System.out.println(hand.get(1));
         playing = true;
         while (value < score && playing) {
+            wait(500);
             action("hit");
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
         }
-        if (score <= value) {
+        wait(500);
+        if (score <= value && value < 21) {
             System.out.println("You Lose");
-        } else if (score > value) {
+            playing = false;
+        } else {
             System.out.println("You Win!!");
+            playing = false;
+        }
+    }
+    public static void wait(int time) {
+        try {
+            Thread.sleep(time);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
     }
 }

@@ -33,8 +33,8 @@ public class CardGames {
         return deck;
     }
     public static void draw(ArrayList<String> deck, ArrayList<String> hand) {
-        String card = deck.get(1);
-        deck.remove(1);
+        String card = deck.get(0);
+        deck.remove(0);
         hand.add(card);
     }
     public static void discard(ArrayList<String> hand, ArrayList<String> discard, String card) {
