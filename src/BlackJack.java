@@ -1,3 +1,4 @@
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -19,6 +20,15 @@ public class BlackJack {
                 CardGames.discardHand(hand, discard);
                 CardGames.draw(deck,hand);
                 CardGames.draw(deck,hand);
+                try {
+                    System.setOut(new PrintStream(
+                        System.out,
+                        true,
+                        "UTF-8"
+                    ));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 System.out.print(hand.get(0) + " ");
                 System.out.println(hand.get(1));
                 value += values().get(CardGames.getValue(hand.get(0)));
