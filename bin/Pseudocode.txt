@@ -1,0 +1,33 @@
+Zachary Basham
+Blackjack
+Pseudocode:
+cardgames:
+    create deck:
+        set suits 
+        set face cards
+        set up the deck
+        shuffles deck
+    draw:
+        adds card to hand from deck
+    discard:
+        adds card to discard from hand
+    discardhand:
+        discards entire hand
+    shuffle:
+        shuffles the discard into the deck
+    get value:
+        returns value of a card
+    get suit:
+        returns suit of card
+Blackjack:
+    main:
+        create deck
+        keeps playing untill program ends:
+            resets everything
+            checks action
+    check action:
+        if hit draw card
+        if stay stop
+        dealer plays
+    dealer:
+        hits if less than yours, stays if greater than or equal to it.
