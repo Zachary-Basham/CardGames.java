@@ -11,10 +11,6 @@ public class CardGames {
         suits.put(1, "♥");
         suits.put(2, "♦");
         suits.put(3, "♣");
-        // suits.put(0, "Spades");
-        // suits.put(1, "Clubs");
-        // suits.put(2, "Hearts");
-        // suits.put(3, "Diamonds");
         faces.put(1,"A");
         faces.put(11, "J");
         faces.put(12, "Q");
