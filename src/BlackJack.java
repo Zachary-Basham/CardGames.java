@@ -1,4 +1,3 @@
-import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -9,26 +8,23 @@ public class BlackJack {
     static ArrayList<String> hand = new ArrayList<>();
     static boolean playing;
     static int value = 0;
+    static int money = 100;
+    static int bet = 0;
     static int score = 0;
     public static void main(String[] args) {
         playing = true;
         try(Scanner scanner = new Scanner(System.in)) {
             while (true) {
+                System.out.println("Money " + money);
+                System.out.print("Bet? ");
+                bet = Integer.parseInt(scanner.nextLine());
+                money -= bet;
                 CardGames.shuffle(discard, deck);
                 value = 0;
                 playing = true;
                 CardGames.discardHand(hand, discard);
                 CardGames.draw(deck,hand);
                 CardGames.draw(deck,hand);
-                try {
-                    System.setOut(new PrintStream(
-                        System.out,
-                        true,
-                        "UTF-8"
-                    ));
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
                 System.out.print(hand.get(0) + " ");
                 System.out.println(hand.get(1));
                 value += values().get(CardGames.getValue(hand.get(0)));
@@ -38,7 +34,7 @@ public class BlackJack {
                         action(scanner.nextLine());
                     }
                 } else {
-                    System.out.println("You Win!!");
+                    result(true);
                 }
             }
         }
@@ -74,8 +70,7 @@ public class BlackJack {
             }
             System.out.println("");
             if (value == 21) {
-                playing = false;
-                System.out.println("You Win!!");
+                result(true);
             } else if (value > 21) {
                 playing = false;
                 System.out.println("Bust");
@@ -101,17 +96,15 @@ public class BlackJack {
         System.out.print(hand.get(0) + " ");
         System.out.println(hand.get(1));
         playing = true;
-        while (value < score && playing) {
+        while (value <= 17 && playing) {
             wait(500);
             action("hit");
         }
         wait(500);
         if (score <= value && value < 21) {
-            System.out.println("You Lose");
-            playing = false;
+            result(false);
         } else {
-            System.out.println("You Win!!");
-            playing = false;
+            result(true);
         }
     }
     public static void wait(int time) {
@@ -121,4 +114,19 @@ public class BlackJack {
             e.printStackTrace();
         }
     }
+    public static void result(Boolean bool) {
+        if (bool) {
+            System.out.println("You Win!!");
+            if (hand.size() == 2) {
+                money += 3*bet;
+            } else {
+                money += 2*bet;
+            }
+        } else {
+            System.out.println("You Lose.");
+        }
+        playing = false;
+    }
 }
+
+
