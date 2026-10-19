@@ -22,6 +22,7 @@ cardgames:
 Blackjack:
     main:
         create deck
+        asks for bet
         keeps playing untill program ends:
             resets everything
             checks action
@@ -30,4 +31,5 @@ Blackjack:
         if stay stop
         dealer plays
     dealer:
-        hits if less than yours, stays if greater than or equal to it.
+        hits if less than or equal to 17, stays if greater than 17.
+        checks who won if you won you gain your bet back twice
